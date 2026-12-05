@@ -37,7 +37,10 @@ impl VrSettings {
     }
 }
 
+#[cfg(target_os = "linux")]
 const DEFAULT_RELATIVE_PATH: &str = ".steam/steam/config/steamvr.vrsettings";
+#[cfg(target_os = "windows")]
+const DEFAULT_RELATIVE_PATH: &str = r"C:\Program Files (x86)\Steam\config\steamvr.vrsettings";
 
 /// Get the path where the ``SteamVR`` settings are loaded from.
 #[must_use]
