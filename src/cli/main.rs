@@ -1,3 +1,6 @@
+//! Command-line interface for discovering, listing, and controlling `SteamVR`
+//! Lighthouse base stations over Bluetooth LE.
+
 use std::io::IsTerminal;
 
 use anyhow::Result;

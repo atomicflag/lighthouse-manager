@@ -1,3 +1,5 @@
+//! Mark lighthouses as managed or unmanaged.
+
 use anyhow::{Result, bail};
 use tracing::info;
 
@@ -34,6 +36,10 @@ fn parse_target(target: &str, db_len: usize) -> Result<IndexOrAll> {
 ///
 /// Returns an error if the database cannot be loaded, the target index is invalid,
 /// or the database cannot be saved.
+#[expect(
+    clippy::fn_params_excessive_bools,
+    reason = "CLI command handler; managed is the target state parsed from a CLI argument"
+)]
 pub fn run(target: &str, managed: bool) -> Result<()> {
     let mut db = storage::load()?;
 

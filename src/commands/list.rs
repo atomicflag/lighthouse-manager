@@ -1,3 +1,5 @@
+//! List known lighthouses, optionally filtered by managed status or as JSON.
+
 use anyhow::Result;
 use tracing::{debug, info};
 
@@ -8,6 +10,10 @@ use crate::storage;
 /// # Errors
 ///
 /// Returns an error if the database cannot be loaded or JSON serialization fails.
+#[expect(
+    clippy::fn_params_excessive_bools,
+    reason = "CLI command handler; the flags are independent output options parsed from CLI arguments"
+)]
 pub fn run(managed_only: bool, json_output: bool) -> Result<()> {
     let db = storage::load()?;
 

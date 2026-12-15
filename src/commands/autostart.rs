@@ -1,3 +1,5 @@
+//! Enable or disable `SteamVR` autostart for the lighthouse-manager-ovr companion.
+
 use anyhow::{Context, Result, anyhow};
 use openvr::{ApplicationType, init};
 use std::fs;
@@ -15,6 +17,9 @@ const APP_KEY: &str = "io.atomicflag.lighthouse-manager";
 /// Returns an error if `OpenVR` initialisation fails, the manifest cannot be
 /// written, or any `SteamVR` API call returns a non-success error code.
 pub fn enable() -> Result<()> {
+    // SAFETY: openvr::init is the openvr crate's FFI entry point for the SteamVR
+    // runtime. Calling it at startup with a valid ApplicationType is sound; the crate
+    // upholds the FFI contract and reports initialization failures as Err.
     let context = unsafe { init(ApplicationType::Utility) }?;
 
     let mut app = context.application()?;
@@ -61,6 +66,9 @@ pub fn run(action: &str) -> Result<()> {
 /// Returns an error if `OpenVR` initialisation fails, or any `SteamVR` API call
 /// returns a non-success error code.
 pub fn disable() -> Result<()> {
+    // SAFETY: openvr::init is the openvr crate's FFI entry point for the SteamVR
+    // runtime. Calling it at startup with a valid ApplicationType is sound; the crate
+    // upholds the FFI contract and reports initialization failures as Err.
     let context = unsafe { init(ApplicationType::Utility) }?;
 
     let mut app = context.application()?;
@@ -144,8 +152,7 @@ fn ovr_binary_path() -> Result<PathBuf> {
         "{cli_stem}-ovr{}",
         cli_exe
             .extension()
-            .map(|e| format!(".{}", e.to_str().unwrap_or("")))
-            .unwrap_or_default()
+            .map_or_else(String::new, |e| format!(".{}", e.to_str().unwrap_or("")))
     );
 
     Ok(parent.join(ovr_name))

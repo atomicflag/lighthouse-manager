@@ -1,3 +1,5 @@
+//! Bluetooth LE discovery, connection, and GATT control for Lighthouse base stations.
+
 use anyhow::{Context, Result, anyhow, bail};
 pub use btleplug::platform::Adapter;
 pub use btleplug::platform::Manager;
@@ -156,6 +158,7 @@ pub async fn connect_lighthouse(
 }
 
 /// A connected lighthouse device ready for GATT operations.
+#[derive(Debug)]
 pub struct ConnectedPeripheral {
     pub(crate) peripheral: Peripheral,
 }

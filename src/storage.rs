@@ -1,3 +1,5 @@
+//! Load and save the application settings (JSONC) in the platform config directory.
+
 use anyhow::{Context, Result};
 use directories::ProjectDirs;
 use serde::{Deserialize, Serialize};
@@ -52,8 +54,13 @@ impl Default for Autostart {
 /// Application settings persisted to disk.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AppSettings {
+    /// Schema version of the settings file.
     pub version: u32,
+
+    /// Known lighthouse base stations.
     pub lighthouses: Vec<Lighthouse>,
+
+    /// `SteamVR` autostart configuration.
     #[serde(default)]
     pub autostart: Autostart,
     /// When `true` (the default), power actions run on all managed lighthouses in parallel.
@@ -158,7 +165,7 @@ mod tests {
     fn test_load_empty_settings() {
         let (path, _guard) = test_settings_path();
         let settings = load_at(&path).unwrap();
-        assert!(settings.lighthouses.is_empty());
+        assert_eq!(settings.lighthouses, Vec::new());
         assert_eq!(settings.version, 1);
     }
 

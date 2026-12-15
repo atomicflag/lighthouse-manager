@@ -1,3 +1,5 @@
+//! Identify a V2 lighthouse by flashing its LED.
+
 use anyhow::{Result, bail};
 use tracing::info;
 

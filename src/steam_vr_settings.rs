@@ -1,16 +1,18 @@
+//! Resolve full V1 lighthouse IDs from `SteamVR`'s settings file.
+
 use std::path::PathBuf;
 
 use serde::Deserialize;
 use tokio::io;
 
 /// Representation of the relevant ``SteamVR`` Settings
-#[derive(Deserialize)]
+#[derive(Debug, Deserialize)]
 pub struct VrSettings {
     driver_lighthouse: Option<DriverLighthouse>,
 }
 
 /// Contains the full IDs of the light houses
-#[derive(Deserialize)]
+#[derive(Debug, Deserialize)]
 struct DriverLighthouse {
     #[serde(rename = "PowerManagedBaseStations2")]
     power_managed_base_stations2: Option<String>,

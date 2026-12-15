@@ -1,3 +1,5 @@
+//! Subcommands implementing the actions exposed by the `lighthouse-manager` CLI.
+
 pub mod autostart;
 pub mod discover;
 pub mod identify;

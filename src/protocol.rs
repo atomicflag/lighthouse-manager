@@ -1,4 +1,4 @@
-/// Protocol helpers for building Lighthouse power control commands.
+//! Protocol helpers for building Lighthouse power control commands.
 use crate::lighthouse::{Lighthouse, LighthouseVersion};
 use anyhow::{Result, anyhow};
 
@@ -10,11 +10,10 @@ use anyhow::{Result, anyhow};
 /// Returns an error if the provided ID is not exactly 8 hex characters.
 pub fn build_v1_power_on(id: &str) -> Result<Vec<u8>> {
     validate_v1_id(id)?;
-    let id_bytes = parse_v1_id_bytes(id);
+    let mut id_bytes = parse_v1_id_bytes(id);
+    id_bytes.reverse();
     let mut cmd = vec![0x12, 0x00, 0x00, 0x00];
-    let mut rev_id = id_bytes.clone();
-    rev_id.reverse();
-    cmd.extend_from_slice(&rev_id); // reversed
+    cmd.extend_from_slice(&id_bytes);
     cmd.resize(20, 0x00); // pad to 20 bytes
     Ok(cmd)
 }
@@ -27,11 +26,10 @@ pub fn build_v1_power_on(id: &str) -> Result<Vec<u8>> {
 /// Returns an error if the provided ID is not exactly 8 hex characters.
 pub fn build_v1_sleep(id: &str) -> Result<Vec<u8>> {
     validate_v1_id(id)?;
-    let id_bytes = parse_v1_id_bytes(id);
+    let mut id_bytes = parse_v1_id_bytes(id);
+    id_bytes.reverse();
     let mut cmd = vec![0x12, 0x02, 0x00, 0x01];
-    let mut rev_id = id_bytes.clone();
-    rev_id.reverse();
-    cmd.extend_from_slice(&rev_id); // reversed
+    cmd.extend_from_slice(&id_bytes);
     cmd.resize(20, 0x00); // pad to 20 bytes
     Ok(cmd)
 }
@@ -70,7 +68,9 @@ fn validate_v1_id(id: &str) -> Result<()> {
 fn parse_v1_id_bytes(id: &str) -> Vec<u8> {
     (0..id.len())
         .step_by(2)
-        .map(|i| u8::from_str_radix(&id[i..i + 2], 16).unwrap())
+        .map(|i| {
+            u8::from_str_radix(&id[i..i + 2], 16).expect("id is a validated 8-character hex string")
+        })
         .collect()
 }
 

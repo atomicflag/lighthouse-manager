@@ -1,3 +1,5 @@
+//! Discover nearby lighthouses and persist them to the settings database.
+
 use anyhow::Result;
 use tracing::info;
 

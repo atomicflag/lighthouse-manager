@@ -1,3 +1,6 @@
+//! `OpenVR` companion that powers managed lighthouses when `SteamVR` starts and
+//! sleeps them when it quits.
+
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::{thread, time::Duration, time::SystemTime};
@@ -24,6 +27,9 @@ fn main() {
     info!("Starting up...");
 
     // Initialise OpenVR in Background mode (no rendering, no HMD required).
+    // SAFETY: openvr::init is the openvr crate's FFI entry point for the SteamVR
+    // runtime. Calling it at startup with a valid ApplicationType is sound; the crate
+    // upholds the FFI contract and reports initialization failures as Err.
     let context = unsafe { init(ApplicationType::Background) }.unwrap_or_else(|e| {
         error!("Failed to initialise OpenVR: {e}");
         std::process::exit(1);

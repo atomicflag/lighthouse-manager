@@ -1,11 +1,16 @@
+//! The Lighthouse base station model and version detection.
+
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
 /// Version of a Lighthouse base station.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub enum LighthouseVersion {
-    V1, // HTC BS-*
-    V2, // LHB-*
+    /// HTC Vive base station, advertised as "HTC BS-*".
+    V1,
+    /// Valve base station, advertised as "LHB-*".
+    V2,
 }
 
 impl fmt::Display for LighthouseVersion {
@@ -136,7 +141,7 @@ mod tests {
         };
         let settings = storage::AppSettings {
             version: 1,
-            lighthouses: vec![lh1.clone(), lh2.clone()],
+            lighthouses: vec![lh1, lh2],
             ..Default::default()
         };
         let json = serde_json::to_string_pretty(&settings).unwrap();

@@ -1,3 +1,5 @@
+//! Power managed lighthouses on or off, in parallel or sequentially.
+
 use anyhow::{Result, bail};
 use std::collections::HashSet;
 use tracing::{error, info};
@@ -91,6 +93,10 @@ async fn run_power_action(action: PowerAction) -> Result<()> {
 }
 
 /// Execute a power action on all managed lighthouses, either in parallel or sequentially.
+#[expect(
+    clippy::fn_params_excessive_bools,
+    reason = "private helper; parallel selects the execution strategy from a settings flag"
+)]
 async fn execute_and_report(
     adapter: &bluetooth::Adapter,
     managed: Vec<Lighthouse>,
